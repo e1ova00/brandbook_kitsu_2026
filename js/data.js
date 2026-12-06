@@ -54,7 +54,7 @@ export const FONTS = [
   {
     id: 'milligram',
     name: 'Milligram',
-    family: '"Milligram", "Inter", system-ui, sans-serif',
+    family: '"Milligram", "Inter", sans-serif',
     tracking: '-0.06em',
     weights: [100, 300, 400, 500, 700, 800, 900],
     note: 'Гротеск со швейцарским характером. Главный шрифт бренда: крупные заголовки с плотным кернингом. В пробной версии нет цифр — их рисует Inter.',
@@ -63,11 +63,11 @@ export const FONTS = [
   {
     id: 'inter',
     name: 'Inter',
-    family: '"Inter", "Milligram", system-ui, sans-serif',
+    family: '"Inter", "Milligram", sans-serif',
     tracking: '-0.04em',
     weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
     note: 'Нейтральный интерфейсный шрифт. Хорош для текста, подписей и мелких размеров.',
-    source: 'Google Fonts, SIL Open Font License',
+    source: 'rsms.me/inter, SIL Open Font License',
   },
 ];
 
