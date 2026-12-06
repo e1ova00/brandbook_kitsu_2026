@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitsu Clothes — интерактивный брендбук</title>
+  <meta name="description" content="Учебный интерактивный брендбук магазина одежды Kitsu Clothes в стиле японди: бриф, палитры, типографика, макеты и печать в PDF.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+  <!-- Интро показываем один раз за сеанс -->
+  <script>
+    try {
+      if (sessionStorage.getItem('kitsu-intro')) document.documentElement.classList.add('no-intro');
+      else sessionStorage.setItem('kitsu-intro', '1');
+    } catch (e) { document.documentElement.classList.add('no-intro'); }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+  <link rel="preload" href="assets/fonts/milligram-500.woff" as="font" type="font/woff" crossorigin>
+
+  <!-- Общие стили (лид) -->
+  <link rel="stylesheet" href="css/base.css">
+  <!-- Стили разделов: у каждого участника свой файл -->
+  <link rel="stylesheet" href="css/brief.css">
+  <link rel="stylesheet" href="css/color.css">
+  <link rel="stylesheet" href="css/type.css">
+  <link rel="stylesheet" href="css/mockups.css">
+  <link rel="stylesheet" href="css/final.css">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти к содержанию</a>
+
+  <div class="intro" aria-hidden="true">
+    <span class="intro__logo logo-mark"></span>
+    <span class="intro__caption">日本の衣料品 · одежда из Японии</span>
+  </div>
+
+  <div class="storage-alert" id="storage-alert" role="alert" hidden>
+    <p data-alert-text></p>
+    <button type="button" class="storage-alert__close" data-alert-close>Понятно</button>
+  </div>
+
+  <header class="sidebar" id="sidebar">
+    <a class="sidebar__logo" href="#top" aria-label="Kitsu Clothes — в начало">
+      <span class="logo-mark" aria-hidden="true"></span>
+    </a>
+    <button class="sidebar__toggle" type="button" aria-expanded="false" aria-controls="sidebar-panel">Меню</button>
+
+    <div class="sidebar__panel" id="sidebar-panel">
+      <nav aria-label="Разделы брендбука">
+        <ol class="nav">
+          <li><a class="nav__link" href="#brief"><span class="nav__num">01</span>Бриф</a></li>
+          <li><a class="nav__link" href="#color"><span class="nav__num">02</span>Цвет</a></li>
+          <li><a class="nav__link" href="#type"><span class="nav__num">03</span>Типографика</a></li>
+          <li><a class="nav__link" href="#mockups"><span class="nav__num">04</span>Макеты</a></li>
+          <li><a class="nav__link" href="#final"><span class="nav__num">05</span>Итог и PDF</a></li>
+        </ol>
+      </nav>
+      <div class="sidebar__progress" aria-hidden="true"><span></span></div>
+
+      <section class="save-panel" aria-labelledby="save-title">
+        <h2 class="save-panel__title" id="save-title">Черновик</h2>
+        <p class="save-panel__status" id="save-status" aria-live="polite">Сохраняется автоматически</p>
+        <p class="save-panel__note">Настройки хранятся только в&nbsp;этом браузере. Сайт ничего не отправляет на&nbsp;сервер, а&nbsp;ссылка не&nbsp;переносит ваши изменения другому человеку.</p>
+        <button class="btn btn--ghost btn--small" id="reset-btn" type="button">Сбросить к демо</button>
+      </section>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <!-- Первый экран -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__art" aria-hidden="true">
+        <img class="hero__branch hero__branch--back" src="assets/img/sakura-soft.webp" alt="" width="1333" height="1046">
+        <img class="hero__branch hero__branch--front" src="assets/img/sakura.webp" alt="" width="849" height="904">
+        <div class="petals"></div>
+      </div>
+
+      <p class="hero__eyebrow"><span>Интерактивный брендбук</span><span>3-МД-4 · 2026</span></p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="sr-only" data-bind="name">Kitsu Clothes</span>
+        <span class="hero__letters" aria-hidden="true" data-split="name"></span>
+      </h1>
+      <div class="hero__bottom">
+        <p class="hero__slogan" data-bind="slogan">Japandi \ Созданный в горах Японии</p>
+        <p class="hero__lead">Магазин одежды в&nbsp;стиле японди. Измените название и&nbsp;слоган, выберите палитру, шрифт и&nbsp;композицию — и&nbsp;сохраните готовый брендбук в&nbsp;PDF.</p>
+        <a class="btn btn--accent btn--big" href="#brief" data-magnetic>Собрать брендбук <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Одежда из Японии</span><span>Clothes from Japan</span><span lang="ja">日本の衣料品</span><span>Vêtements du Japon</span><span>Ropa de Japón</span><span>Abbigliamento dal Giappone</span><span lang="ar" dir="rtl">ملابس من اليابان</span><span lang="zh">日本服裝</span>
+          <span>Одежда из Японии</span><span>Clothes from Japan</span><span lang="ja">日本の衣料品</span><span>Vêtements du Japon</span><span>Ropa de Japón</span><span>Abbigliamento dal Giappone</span><span lang="ar" dir="rtl">ملابس من اليابان</span><span lang="zh">日本服裝</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Бриф — Иванова Надежда -->
+    <section class="part" id="brief" data-part="brief" aria-labelledby="brief-title">
+      <header class="part__head">
+        <span class="part__bignum" aria-hidden="true">01</span>
+        <p class="part__eyebrow" data-reveal><span>01/</span> Бриф</p>
+        <h2 class="part__title" id="brief-title" data-reveal>Кто&nbsp;такие Kitsu</h2>
+        <p class="part__lead" data-reveal>Для кого бренд, зачем он нужен и&nbsp;каким голосом говорит. Название и&nbsp;слоган можно изменить — они сразу появятся в&nbsp;макетах и&nbsp;итоговом брендбуке.</p>
+      </header>
+      <div class="part__body" data-mount></div>
+    </section>
+
+    <!-- 02. Цвет — Крючкова Виолетта -->
+    <section class="part" id="color" data-part="color" aria-labelledby="color-title">
+      <header class="part__head">
+        <span class="part__bignum" aria-hidden="true">02</span>
+        <p class="part__eyebrow" data-reveal><span>02/</span> Цвет</p>
+        <h2 class="part__title" id="color-title" data-reveal>Палитры</h2>
+        <p class="part__lead" data-reveal>Сайт остаётся чёрно-белым, а&nbsp;цвет живёт в&nbsp;примерах. Выберите палитру — фон, текст и&nbsp;акцент поменяются во&nbsp;всех макетах.</p>
+      </header>
+      <div class="part__body" data-mount></div>
+    </section>
+
+    <!-- 03. Типографика — Крючкова Виолетта -->
+    <section class="part" id="type" data-part="type" aria-labelledby="type-title">
+      <header class="part__head">
+        <span class="part__bignum" aria-hidden="true">03</span>
+        <p class="part__eyebrow" data-reveal><span>03/</span> Типографика</p>
+        <h2 class="part__title" id="type-title" data-reveal>Шрифт</h2>
+        <p class="part__lead" data-reveal>Два шрифта с&nbsp;кириллицей. Напишите свой текст, выберите шрифт, размер и&nbsp;насыщенность — настройки перейдут в&nbsp;макеты.</p>
+      </header>
+      <div class="part__body" data-mount></div>
+    </section>
+
+    <!-- 04. Макеты — Гилязова Амина -->
+    <section class="part" id="mockups" data-part="mockups" aria-labelledby="mockups-title">
+      <header class="part__head">
+        <span class="part__bignum" aria-hidden="true">04</span>
+        <p class="part__eyebrow" data-reveal><span>04/</span> Применение</p>
+        <h2 class="part__title" id="mockups-title" data-reveal>Макеты</h2>
+        <p class="part__lead" data-reveal>Постер и&nbsp;карточка для соцсетей собираются из&nbsp;ваших настроек. Переключите композицию и&nbsp;посмотрите, как перестраивается макет.</p>
+      </header>
+      <div class="part__body" data-mount></div>
+    </section>
+
+    <!-- 05. Итог и печать — Гилязова Амина -->
+    <section class="part part--final" id="final" data-part="final" data-print aria-labelledby="final-title">
+      <header class="part__head">
+        <span class="part__bignum" aria-hidden="true">05</span>
+        <p class="part__eyebrow" data-reveal><span>05/</span> Итог</p>
+        <h2 class="part__title" id="final-title" data-reveal>Брендбук</h2>
+        <p class="part__lead" data-reveal>Всё, что вы выбрали, на&nbsp;одной странице. Нажмите «Печать / PDF» и&nbsp;в&nbsp;диалоге браузера выберите «Сохранить как PDF».</p>
+      </header>
+      <div class="part__body" data-mount></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__brand">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <p>Учебный проект. Бренд вымышленный, данные никуда не&nbsp;отправляются.</p>
+    </div>
+    <dl class="site-footer__credits">
+      <div><dt>Бренд Kitsu Clothes</dt><dd>Фаруди Ильяс, Гилязова Амина, Иванова Надежда, Крючкова Виолетта</dd></div>
+      <div><dt>Интерактивный брендбук</dt><dd>Гилязова Амина, Иванова Надежда, Крючкова Виолетта</dd></div>
+      <div><dt>Группа</dt><dd>3-МД-4, 2026</dd></div>
+      <div><dt>Шрифты</dt><dd>Milligram Family by Zetafonts (CC BY-NC) · Inter (SIL OFL)</dd></div>
+    </dl>
+  </footer>
+</body>
+</html>
