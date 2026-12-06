@@ -1,1 +1,137 @@
-/* Раздел «Бриф» — Иванова Надежда. Стили появятся в ветке nadezhda/brief. */
+/* 01. Бриф — Иванова Надежда */
+
+.brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    "form card"
+    "facts facts"
+    "meta meta"
+    "next next";
+  gap: var(--s-6) var(--s-6);
+}
+
+.brief__subtitle {
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.brief__form { grid-area: form; display: grid; gap: var(--s-4); align-content: start; }
+.brief__form .field { position: relative; }
+.input--big { min-height: 72px; font-size: clamp(22px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.03em; }
+.brief__form .field__counter { position: absolute; right: 0; top: 0; }
+.brief__required { font-size: 14px; color: var(--ink-2); }
+
+/* Визитка: живой результат */
+.brief__card {
+  grid-area: card;
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 16px;
+  min-height: 420px;
+  padding: var(--s-5);
+  background: var(--black);
+  color: var(--white);
+  overflow: hidden;
+  isolation: isolate;
+}
+.brief__card::before {
+  content: "";
+  position: absolute;
+  right: -18%;
+  top: -10%;
+  z-index: -1;
+  width: 90%;
+  aspect-ratio: 849 / 904;
+  background: url("../assets/img/sakura.webp") center / contain no-repeat;
+  opacity: .75;
+  rotate: -12deg;
+  transition: rotate 1.2s var(--ease-out), scale 1.2s var(--ease-out);
+}
+.brief__card:hover::before { rotate: -4deg; scale: 1.06; }
+.brief__card-label {
+  position: absolute;
+  left: var(--s-5);
+  top: var(--s-4);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--lilac-100);
+}
+.brief__card .logo-mark { height: 44px; color: var(--white); }
+.brief__card-name {
+  font-weight: 500;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: .9;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.brief__card-slogan { font-size: 20px; font-weight: 400; overflow-wrap: anywhere; }
+.brief__chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.brief__chips li {
+  padding: 6px 14px;
+  border: 1px solid var(--lilac-200);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+.brief__chips li.is-empty { border-style: dashed; color: #cfcfcf; }
+
+/* Аудитория, цель, характер */
+.brief__facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--black);
+}
+.brief__fact {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+}
+.brief__fact + .brief__fact { padding-left: var(--s-4); border-left: 1px solid var(--black); }
+.brief__fact-num {
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -.06em;
+  color: var(--lilac-500);
+}
+.brief__fact .textarea { min-height: 150px; font-size: 18px; }
+
+.brief__meta {
+  grid-area: meta;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--gradient-soft);
+}
+.brief__meta dt { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.brief__meta dd { margin: 0; font-size: 17px; font-weight: 400; }
+
+.brief__next { grid-area: next; justify-self: start; }
+
+@media (max-width: 1100px) {
+  .brief {
+    grid-template-columns: 1fr;
+    grid-template-areas: "form" "card" "facts" "meta" "next";
+    gap: var(--s-5);
+  }
+  .brief__card { min-height: 340px; }
+}
+
+@media (max-width: 760px) {
+  .brief__facts, .brief__meta { grid-template-columns: 1fr; }
+  .brief__fact { padding: var(--s-3) 0; }
+  .brief__fact + .brief__fact { padding-left: 0; border-left: 0; border-top: 1px solid var(--black); }
+  .brief__card { padding: var(--s-3); }
+  .brief__card-label { left: var(--s-3); top: var(--s-3); }
+}
