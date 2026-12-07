@@ -1,1 +1,226 @@
-/* Раздел «Макеты» — Гилязова Амина. Стили появятся в ветке amina/mockups-final. */
+/* 04. Макеты — Гилязова Амина.
+   Стили .mock общие для раздела «Макеты» и итогового брендбука. */
+
+.mockups { display: grid; gap: var(--s-5); }
+
+/* Переключатель композиции */
+.layout-switch { display: grid; gap: var(--s-2); }
+.layout-switch__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+.layout-option {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 18px;
+  border: 1px solid var(--black);
+  background: var(--white);
+  transition: background .3s, color .3s;
+}
+.layout-option:hover { background: var(--lilac-50); }
+.layout-option:has(input:checked) { background: var(--black); color: var(--white); }
+.layout-option__letter {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid currentColor;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+}
+.layout-option:has(input:checked) .layout-option__letter { background: var(--lilac-200); color: var(--black); border-color: var(--lilac-200); }
+.layout-option__text { display: grid; gap: 4px; }
+.layout-option__name { font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.layout-option__note { font-size: 15px; line-height: 1.35; }
+
+/* Сетка макетов */
+.mockups__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--s-5);
+  align-items: center;
+  padding: var(--s-6) var(--s-5);
+  background: var(--gradient-soft);
+  border: 1px solid var(--black);
+}
+.mockup { display: grid; gap: 14px; }
+.mockup__frame {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .6s var(--ease-out);
+  box-shadow: 0 36px 60px rgba(0, 0, 0, .2);
+}
+.mockup__frame.is-tilting { transition: transform .12s linear; }
+.mockup__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .28), transparent 55%);
+  opacity: 0;
+  transition: opacity .4s;
+}
+.mockup__frame.is-tilting::after { opacity: 1; }
+.mockup__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.mockups__hint { font-size: 15px; color: var(--ink-2); }
+
+/* ================= Общий макет ================= */
+.mock {
+  --fit: 1;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--p-bg);
+  color: var(--p-text);
+  font-family: var(--b-font);
+  isolation: isolate;
+  transition: background-color .5s var(--ease), color .5s var(--ease);
+}
+.poster { aspect-ratio: 1 / 1.414; }
+.card { aspect-ratio: 1 / 1; }
+
+.mock > * { position: absolute; margin: 0; }
+.mock__top {
+  left: 6cqi;
+  right: 6cqi;
+  top: 5cqi;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4cqi;
+}
+.mock__top .logo-mark { height: 8cqi; color: var(--p-text); }
+.mock__meta { font-family: var(--font-mono); font-size: 2.5cqi; text-transform: uppercase; letter-spacing: .04em; }
+
+.mock__art { z-index: 1; pointer-events: none; transition: rotate .6s var(--ease); }
+.mock__ring {
+  z-index: 1;
+  border: .6cqi solid var(--p-deep);
+  border-radius: 50%;
+}
+
+.mock__title {
+  z-index: 3;
+  font-weight: var(--b-weight);
+  line-height: .86;
+  letter-spacing: var(--b-tracking);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}
+.mock__slogan {
+  z-index: 3;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+.mock__cta {
+  z-index: 3;
+  padding: 2cqi 4cqi;
+  background: var(--p-accent);
+  color: var(--p-on-accent);
+  font-family: var(--font);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.mock__langs {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 3cqi;
+  padding: 2.6cqi 6cqi;
+  border-top: 1px solid var(--p-text);
+  font-family: var(--font);
+  font-size: 2.4cqi;
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Постер · А «Классика» ---------- */
+.poster[data-layout="classic"] .mock__title {
+  left: 6cqi; right: 6cqi; top: 19cqi;
+  font-size: calc(19cqi * var(--b-scale) * var(--fit));
+}
+.poster[data-layout="classic"] .mock__art { width: 82cqi; right: -16cqi; bottom: 10cqi; rotate: -8deg; }
+.poster[data-layout="classic"] .mock__ring { width: 30cqi; aspect-ratio: 1; left: 6cqi; bottom: 46cqi; border-radius: 0; border-width: 0 0 .6cqi 0; height: 0; }
+.poster[data-layout="classic"] .mock__slogan { left: 6cqi; width: 46cqi; bottom: 31cqi; font-size: 4.4cqi; }
+.poster[data-layout="classic"] .mock__cta { left: 6cqi; bottom: 15cqi; font-size: 3cqi; }
+
+/* ---------- Постер · Б «Акцент» ---------- */
+.poster[data-layout="accent"] .mock__art { width: 108cqi; left: -6cqi; top: 26cqi; rotate: 8deg; }
+.poster[data-layout="accent"] .mock__ring { width: 70cqi; height: 70cqi; left: 15cqi; top: 34cqi; }
+.poster[data-layout="accent"] .mock__title {
+  left: 6cqi; right: 14cqi; top: 50%;
+  translate: 0 -50%;
+  text-align: center;
+  font-size: calc(21cqi * var(--b-scale) * var(--fit));
+}
+.poster[data-layout="accent"] .mock__slogan {
+  left: 93cqi; top: 18cqi; width: 76cqi;
+  rotate: 90deg;
+  transform-origin: 0 0;
+  font-size: 3.6cqi;
+}
+.poster[data-layout="accent"] .mock__cta { left: 50%; bottom: 14cqi; translate: -50% 0; font-size: 3cqi; }
+
+/* ---------- Карточка · А «Классика» ---------- */
+.card[data-layout="classic"] .mock__art { width: 70cqi; right: -14cqi; top: -8cqi; rotate: 12deg; }
+.card[data-layout="classic"] .mock__ring { width: 40cqi; height: 0; left: 6cqi; top: 44cqi; border-radius: 0; border-width: 0 0 .6cqi 0; }
+.card[data-layout="classic"] .mock__slogan { left: 6cqi; width: 52cqi; top: 19cqi; font-size: 4.6cqi; }
+.card[data-layout="classic"] .mock__title {
+  left: 6cqi; right: 6cqi; bottom: 17cqi;
+  font-size: calc(16cqi * var(--b-scale) * var(--fit));
+}
+.card[data-layout="classic"] .mock__cta { left: 6cqi; bottom: 6cqi; font-size: 3.4cqi; }
+
+/* ---------- Карточка · Б «Акцент» ---------- */
+.card[data-layout="accent"] .mock__art { width: 96cqi; left: 2cqi; top: 4cqi; rotate: -6deg; }
+.card[data-layout="accent"] .mock__ring { width: 62cqi; height: 62cqi; left: 19cqi; top: 17cqi; }
+.card[data-layout="accent"] .mock__title {
+  left: 3cqi; right: 3cqi; top: 48%;
+  translate: 0 -50%;
+  text-align: center;
+  font-size: calc(17cqi * var(--b-scale) * var(--fit));
+}
+.card[data-layout="accent"] .mock__slogan { left: 10cqi; right: 10cqi; bottom: 17cqi; text-align: center; font-size: 4.2cqi; }
+.card[data-layout="accent"] .mock__cta { left: 50%; bottom: 6cqi; translate: -50% 0; font-size: 3.4cqi; }
+
+/* Перелёт элементов при смене композиции (View Transitions) */
+html[data-vt="morph"] #mockups .poster .mock__title { view-transition-name: poster-title; }
+html[data-vt="morph"] #mockups .poster .mock__slogan { view-transition-name: poster-slogan; }
+html[data-vt="morph"] #mockups .poster .mock__art { view-transition-name: poster-art; }
+html[data-vt="morph"] #mockups .poster .mock__ring { view-transition-name: poster-ring; }
+html[data-vt="morph"] #mockups .poster .mock__cta { view-transition-name: poster-cta; }
+html[data-vt="morph"] #mockups .card .mock__title { view-transition-name: card-title; }
+html[data-vt="morph"] #mockups .card .mock__slogan { view-transition-name: card-slogan; }
+html[data-vt="morph"] #mockups .card .mock__art { view-transition-name: card-art; }
+html[data-vt="morph"] #mockups .card .mock__ring { view-transition-name: card-ring; }
+html[data-vt="morph"] #mockups .card .mock__cta { view-transition-name: card-cta; }
+
+@media (max-width: 1100px) {
+  .mockups__grid { grid-template-columns: 1fr; padding: var(--s-4); gap: var(--s-6); }
+  .mockup--poster { max-width: 520px; }
+  .mockup--card { max-width: 560px; }
+}
+@media (max-width: 640px) {
+  .layout-switch__options { grid-template-columns: 1fr; }
+  .layout-option { grid-template-columns: 56px 1fr; }
+  .layout-option__letter { width: 56px; height: 56px; font-size: 34px; }
+  .mockups__grid { padding: var(--s-3) var(--s-2); }
+}
