@@ -1,1 +1,171 @@
-/* Раздел «Итог и печать» — Гилязова Амина. Стили появятся в ветке amina/mockups-final. */
+/* 05. Итоговый брендбук и печать — Гилязова Амина */
+
+.final { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+
+.final__actions {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px var(--s-4);
+  align-items: center;
+}
+.final__actions .btn { grid-row: span 2; }
+.final__help { font-size: 16px; max-width: 60ch; }
+.final__help--muted { color: var(--ink-2); font-size: 14px; }
+
+/* Документ брендбука */
+.book {
+  display: grid;
+  border: 1px solid var(--black);
+  background: var(--white);
+  box-shadow: 0 36px 60px rgba(0, 0, 0, .12);
+}
+
+.book__cover {
+  position: relative;
+  display: grid;
+  gap: var(--s-3);
+  min-height: 420px;
+  align-content: end;
+  padding: var(--s-5);
+  border-bottom: 1px solid var(--black);
+  overflow: hidden;
+  isolation: isolate;
+}
+.book__cover::before {
+  content: "";
+  position: absolute;
+  right: -6%;
+  top: -12%;
+  z-index: -1;
+  width: 54%;
+  aspect-ratio: 849 / 904;
+  background: url("../assets/img/sakura.webp") center / contain no-repeat;
+  opacity: .85;
+}
+.book__cover-top {
+  position: absolute;
+  left: var(--s-5);
+  right: var(--s-5);
+  top: var(--s-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.book__cover-top .logo-mark { height: 52px; }
+.book__kicker { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+.book__title {
+  max-width: 12ch;
+  font-weight: 500;
+  font-size: clamp(48px, 7vw, 112px);
+  line-height: .88;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.book__slogan { font-size: clamp(20px, 2vw, 28px); font-weight: 400; overflow-wrap: anywhere; }
+.book__strip { display: flex; height: 14px; border: 1px solid var(--black); }
+.book__strip span { flex: 1; }
+.book__strip span:first-child { flex: 3; }
+
+.book__section {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-bottom: 1px solid var(--black);
+}
+.book__h {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+.book__h span { font-family: var(--font-mono); font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
+
+.book__brief { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.book__brief dt,
+.book__specs dt { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.book__brief dd,
+.book__specs dd { margin: 0; font-size: 17px; font-weight: 400; overflow-wrap: anywhere; }
+
+.book__lead { font-size: 18px; }
+.book__lead [lang="ja"] { color: var(--lilac-500); }
+.book__swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
+.book__swatches li { display: grid; gap: 6px; font-size: 16px; }
+.book__chip { height: 96px; border: 1px solid var(--black); }
+.book__swatches code { font-family: var(--font-mono); font-size: 13px; }
+.book__small { font-size: 14px; color: var(--ink-2); }
+
+.book__type { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); align-items: center; }
+.book__aa { font-size: 140px; line-height: .9; }
+.book__alphabet { font-size: 22px; line-height: 1.3; letter-spacing: 0; overflow-wrap: anywhere; }
+.book__specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line-soft); }
+.book__sample { font-size: clamp(32px, 4vw, 56px); line-height: 1; overflow-wrap: anywhere; }
+
+.book__layout { font-size: 17px; }
+.book__mockups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--s-4);
+  align-items: end;
+}
+.book__mock { display: grid; gap: 8px; }
+.book__mock figcaption { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; }
+.book__mock .mock { border: 1px solid var(--black); }
+
+.book__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: var(--s-3) var(--s-5);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .final__actions { grid-template-columns: 1fr; }
+  .final__actions .btn { grid-row: auto; justify-self: start; }
+  .book__brief, .book__specs { grid-template-columns: 1fr 1fr; }
+  .book__swatches { grid-template-columns: 1fr 1fr; }
+  .book__mockups { grid-template-columns: 1fr; }
+  .book__mock--poster { max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .book__cover, .book__section { padding: var(--s-3); }
+  .book__cover-top { left: var(--s-3); right: var(--s-3); top: var(--s-3); }
+  .book__brief, .book__specs { grid-template-columns: 1fr; }
+  .book__type { grid-template-columns: 1fr; }
+  .book__aa { font-size: 96px; }
+}
+
+/* ---------- Печать ---------- */
+@media print {
+  .part--final .part__head { display: none; }
+  .final { display: block; }
+  .book { border: 0; box-shadow: none; }
+  .book__cover { min-height: 0; height: 120mm; padding: 10mm; }
+  .book__cover-top { left: 10mm; right: 10mm; top: 8mm; }
+  .book__title { font-size: 40pt; }
+  .book__slogan { font-size: 15pt; }
+  .book__section { padding: 7mm 0; break-inside: avoid; }
+  .book__h { font-size: 20pt; }
+  .book__brief { grid-template-columns: repeat(3, 1fr); }
+  .book__brief dd, .book__specs dd, .book__lead { font-size: 10pt; }
+  .book__swatches { grid-template-columns: repeat(4, 1fr); }
+  .book__chip { height: 18mm; }
+  .book__type { grid-template-columns: auto 1fr; }
+  .book__aa { font-size: 64pt; }
+  .book__alphabet { font-size: 12pt; }
+  .book__specs { grid-template-columns: repeat(4, 1fr); }
+  .book__sample { font-size: 22pt; }
+  .book__section--apply { break-inside: auto; }
+  .book__mockups { grid-template-columns: 80mm 98mm; gap: 6mm; align-items: end; justify-content: start; }
+  .book__mock { break-inside: avoid; }
+  .book__mock--poster { max-width: none; }
+  .book__footer { padding: 4mm 0 0; }
+}
