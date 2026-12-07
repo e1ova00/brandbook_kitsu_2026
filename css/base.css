@@ -12,6 +12,17 @@
 @font-face { font-family: "Milligram"; src: url("../assets/fonts/milligram-800.woff") format("woff"); font-weight: 800; font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
 @font-face { font-family: "Milligram"; src: url("../assets/fonts/milligram-900.woff") format("woff"); font-weight: 900; font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
 
+/* Inter лежит в репозитории, чтобы не зависеть от Google Fonts */
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-100.woff") format("woff"); font-weight: 100; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-200.woff") format("woff"); font-weight: 200; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-300.woff") format("woff"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-500.woff") format("woff"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-600.woff") format("woff"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-800.woff") format("woff"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-900.woff") format("woff"); font-weight: 900; font-display: swap; }
+
 :root {
   /* Цвета бренда из UI-кита */
   --white: #ffffff;
@@ -28,8 +39,10 @@
   --gradient-bold: linear-gradient(90deg, #eccfee, #b054b1);
 
   /* Шрифты */
-  --font: "Milligram", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  /* На сайте только два шрифта бренда: Milligram (заголовки и текст) и Inter (подписи, цифры) */
+  --font: "Milligram", "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: var(--font-label); /* старое имя: на него ссылаются стили разделов */
 
   /* Отступы из спецификации: шаг 8 px */
   --s-1: 8px;
@@ -504,7 +517,8 @@ main,
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas:
     "eyebrow eyebrow"
-    "title lead";
+    "title title"
+    ". lead";
   align-items: end;
   gap: var(--s-3) var(--s-5);
   margin-bottom: var(--s-7);
@@ -553,8 +567,8 @@ main,
   transition: opacity .9s var(--ease-out), translate 1s var(--ease-out), clip-path 1.1s var(--ease);
   transition-delay: calc(var(--reveal-i, 0) * 90ms);
 }
-.part__title[data-reveal] { clip-path: inset(0 0 100% 0); translate: 0 .25em; }
-[data-reveal].is-in { opacity: 1; translate: 0 0; clip-path: inset(0 0 -10% 0); }
+.part__title[data-reveal] { clip-path: inset(-10% -20% 100% -5%); translate: 0 .25em; }
+[data-reveal].is-in { opacity: 1; translate: 0 0; clip-path: inset(-10% -20% -10% -5%); }
 
 /* ---------- Подвал ---------- */
 .site-footer {
