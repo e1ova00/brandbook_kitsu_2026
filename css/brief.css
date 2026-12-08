@@ -41,17 +41,17 @@
 .brief__card::before {
   content: "";
   position: absolute;
-  right: -18%;
-  top: -10%;
+  right: -6%;
+  top: -6%;
   z-index: -1;
-  width: 90%;
-  aspect-ratio: 849 / 904;
-  background: url("../assets/img/sakura.webp") center / contain no-repeat;
+  width: 58%;
+  aspect-ratio: 689 / 874;
+  background: url("../assets/img/sakura-arc.webp") center / contain no-repeat;
   opacity: .75;
-  rotate: -12deg;
+  rotate: 6deg;
   transition: rotate 1.2s var(--ease-out), scale 1.2s var(--ease-out);
 }
-.brief__card:hover::before { rotate: -4deg; scale: 1.06; }
+.brief__card:hover::before { rotate: 0deg; scale: 1.05; }
 .brief__card-label {
   position: absolute;
   left: var(--s-5);
