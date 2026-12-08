@@ -1,1 +1,138 @@
-/* Раздел «Типографика» — Крючкова Виолетта. Стили появятся в ветке violetta/color-type. */
+/* 03. Типографика — Крючкова Виолетта */
+
+.type {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.type__controls {
+  position: sticky;
+  top: var(--s-4);
+  display: grid;
+  gap: var(--s-4);
+}
+
+.fonts { display: grid; gap: 12px; }
+.font-card {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--black);
+  background: var(--white);
+  transition: background .3s;
+}
+.font-card:hover { background: var(--lilac-50); }
+.font-card:has(input:checked) { background: var(--black); color: var(--white); }
+.font-card__aa {
+  font-family: var(--card-font);
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-align: center;
+}
+.font-card__body { display: grid; gap: 4px; }
+.font-card__name { font-size: 22px; font-weight: 500; }
+.font-card__note { font-size: 14px; line-height: 1.35; }
+.font-card__source { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; opacity: .75; }
+
+.field__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.field__value { font-family: var(--font-mono); font-size: 14px; font-weight: 500; }
+
+/* Образец */
+.type__preview {
+  display: grid;
+  gap: var(--s-5);
+  min-width: 0;
+  padding: var(--s-5);
+  border: 1px solid var(--black);
+  background: var(--white);
+}
+.type__spec {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--black);
+}
+.type__sample {
+  min-height: 1.2em;
+  font-family: var(--b-font);
+  font-weight: var(--b-weight);
+  font-size: min(var(--b-size), 13vw);
+  line-height: .98;
+  letter-spacing: var(--b-tracking);
+  overflow-wrap: anywhere;
+  transition: font-size .25s var(--ease-out);
+}
+
+.type__glyphs {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: start;
+}
+.glyph-focus {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--lilac-50);
+  border: 1px solid var(--black);
+  font-family: var(--b-font);
+  font-weight: var(--b-weight);
+  font-size: 120px;
+  line-height: 1;
+}
+.glyph-grid {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--b-font);
+  font-weight: var(--b-weight);
+  font-size: 28px;
+  line-height: 1;
+}
+.glyph-grid span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  cursor: default;
+  transition: background .2s, color .2s;
+}
+.glyph-grid span:hover { background: var(--black); color: var(--white); }
+
+.type__scale { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--black); }
+.type__scale li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+.type__scale-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); text-transform: uppercase; }
+.type__scale-text {
+  font-family: var(--b-font);
+  font-weight: var(--b-weight);
+  font-size: min(calc(var(--px) * 1px * .62), 11vw);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1100px) {
+  .type { grid-template-columns: 1fr; }
+  .type__controls { position: static; }
+}
+@media (max-width: 640px) {
+  .type__preview { padding: var(--s-3); }
+  .type__glyphs { grid-template-columns: 1fr; }
+  .glyph-focus { width: 120px; font-size: 80px; }
+  .glyph-grid { font-size: 22px; }
+  .glyph-grid span { width: 36px; height: 36px; }
+}
