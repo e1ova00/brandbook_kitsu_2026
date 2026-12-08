@@ -1,1 +1,167 @@
-/* Раздел «Цвет» — Крючкова Виолетта. Стили появятся в ветке violetta/color-type. */
+/* 02. Цвет — Крючкова Виолетта */
+
+.color { display: grid; gap: var(--s-5); }
+
+.palettes { display: grid; gap: var(--s-2); }
+.palettes__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.palette-card {
+  display: grid;
+  gap: 12px;
+  padding: var(--s-2);
+  border: 1px solid var(--black);
+  background: var(--white);
+  transition: background .3s, translate .4s var(--ease-out);
+}
+.palette-card:hover { background: var(--lilac-50); translate: 0 -4px; }
+.palette-card__swatches {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  height: 96px;
+  border: 1px solid var(--black);
+}
+.palette-card__swatches span + span { border-left: 1px solid rgba(0, 0, 0, .15); }
+.palette-card__name { font-size: 24px; font-weight: 500; letter-spacing: -.03em; }
+.palette-card__jp { font-weight: 400; color: var(--lilac-500); margin-right: 4px; }
+.palette-card__hex { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+.palette-card__check {
+  justify-self: start;
+  padding: 4px 10px;
+  border: 1px solid var(--black);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  visibility: hidden;
+}
+.palette-card__check::before { content: "✓ "; }
+.palette-card:has(input:checked) { background: var(--lilac-50); box-shadow: inset 0 0 0 2px var(--black); }
+.palette-card:has(input:checked) .palette-card__check { visibility: visible; background: var(--black); color: var(--white); }
+
+/* Пример применения */
+.color-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  border: 1px solid var(--black);
+}
+.color-demo__stage {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: var(--s-4);
+  min-height: 460px;
+  padding: var(--s-5);
+  background: var(--p-bg);
+  color: var(--p-text);
+  overflow: hidden;
+  isolation: isolate;
+}
+.color-demo__stage::after {
+  content: "";
+  position: absolute;
+  right: -8%;
+  bottom: -14%;
+  z-index: -1;
+  width: 62%;
+  aspect-ratio: 849 / 904;
+  background: url("../assets/img/sakura.webp") center / contain no-repeat;
+  opacity: .9;
+}
+.color-demo__top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.color-demo__top .logo-mark { height: 40px; color: var(--p-text); }
+.color-demo__tag {
+  padding: 4px 12px;
+  border: 1px solid var(--p-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.color-demo__name {
+  max-width: 11ch;
+  font-weight: 500;
+  font-size: clamp(44px, 6vw, 96px);
+  line-height: .88;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.color-demo__slogan { max-width: 26ch; font-size: 20px; font-weight: 400; overflow-wrap: anywhere; }
+.color-demo__row { display: flex; align-items: center; gap: var(--s-3); }
+.color-demo__button {
+  padding: 14px 28px;
+  background: var(--p-accent);
+  color: var(--p-on-accent);
+  font-size: 18px;
+  font-weight: 400;
+}
+.color-demo__line { flex: 1; height: 2px; background: var(--p-deep); }
+
+.color-demo__specs {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-5) var(--s-4);
+  border-left: 1px solid var(--black);
+}
+.color-demo__title { font-size: 40px; font-weight: 500; line-height: 1; letter-spacing: -.05em; }
+.color-demo__title [data-color-out="jp"] { color: var(--lilac-500); font-weight: 400; }
+.color-demo__note { font-size: 17px; }
+
+.swatches { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--black); }
+.swatch {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--black);
+}
+.swatch__chip { width: 40px; height: 40px; border: 1px solid var(--black); }
+.swatch__label { font-size: 17px; font-weight: 400; }
+.swatch__hex {
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  cursor: copy;
+  transition: border-color .2s, background .2s;
+}
+.swatch__hex:hover { border-color: var(--black); background: var(--lilac-50); }
+
+.contrast { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.contrast li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+.contrast strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+.contrast__badge {
+  min-width: 52px;
+  padding: 2px 8px;
+  border: 1px solid var(--black);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+}
+.contrast .is-ok .contrast__badge { background: var(--black); color: var(--white); }
+.contrast .is-ok .contrast__badge::before { content: "✓ "; }
+
+@media (max-width: 1100px) {
+  .palettes__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .color-demo { grid-template-columns: 1fr; }
+  .color-demo__specs { border-left: 0; border-top: 1px solid var(--black); }
+}
+@media (max-width: 520px) {
+  .palettes__list { grid-template-columns: 1fr; }
+  .palette-card__swatches { height: 64px; }
+  .color-demo__stage { min-height: 380px; padding: var(--s-3); }
+  .color-demo__specs { padding: var(--s-3); }
+  .color-demo__row { flex-wrap: wrap; }
+}
