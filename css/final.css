@@ -34,12 +34,12 @@
 .book__cover::before {
   content: "";
   position: absolute;
-  right: -6%;
-  top: -12%;
+  right: 4%;
+  top: -4%;
   z-index: -1;
-  width: 54%;
-  aspect-ratio: 849 / 904;
-  background: url("../assets/img/sakura.webp") center / contain no-repeat;
+  width: 30%;
+  aspect-ratio: 689 / 874;
+  background: url("../assets/img/sakura-arc.webp") center / contain no-repeat;
   opacity: .85;
 }
 .book__cover-top {

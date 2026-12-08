@@ -145,6 +145,7 @@
   gap: 3cqi;
   padding: 2.6cqi 6cqi;
   border-top: 1px solid var(--p-text);
+  background: var(--p-bg);
   font-family: var(--font);
   font-size: 2.4cqi;
   font-weight: 500;
@@ -157,13 +158,13 @@
   left: 6cqi; right: 6cqi; top: 19cqi;
   font-size: calc(19cqi * var(--b-scale) * var(--fit));
 }
-.poster[data-layout="classic"] .mock__art { width: 82cqi; right: -16cqi; bottom: 10cqi; rotate: -8deg; }
+.poster[data-layout="classic"] .mock__art { width: 100cqi; right: -38cqi; bottom: 25cqi; rotate: -16deg; }
 .poster[data-layout="classic"] .mock__ring { width: 30cqi; aspect-ratio: 1; left: 6cqi; bottom: 46cqi; border-radius: 0; border-width: 0 0 .6cqi 0; height: 0; }
 .poster[data-layout="classic"] .mock__slogan { left: 6cqi; width: 46cqi; bottom: 31cqi; font-size: 4.4cqi; }
 .poster[data-layout="classic"] .mock__cta { left: 6cqi; bottom: 15cqi; font-size: 3cqi; }
 
 /* ---------- Постер · Б «Акцент» ---------- */
-.poster[data-layout="accent"] .mock__art { width: 108cqi; left: -6cqi; top: 26cqi; rotate: 8deg; }
+.poster[data-layout="accent"] .mock__art { width: 116cqi; left: -8cqi; top: 40cqi; rotate: -8deg; }
 .poster[data-layout="accent"] .mock__ring { width: 70cqi; height: 70cqi; left: 15cqi; top: 34cqi; }
 .poster[data-layout="accent"] .mock__title {
   left: 6cqi; right: 14cqi; top: 50%;
@@ -180,7 +181,7 @@
 .poster[data-layout="accent"] .mock__cta { left: 50%; bottom: 14cqi; translate: -50% 0; font-size: 3cqi; }
 
 /* ---------- Карточка · А «Классика» ---------- */
-.card[data-layout="classic"] .mock__art { width: 70cqi; right: -14cqi; top: -8cqi; rotate: 12deg; }
+.card[data-layout="classic"] .mock__art { width: 78cqi; right: -24cqi; top: 26cqi; rotate: -20deg; }
 .card[data-layout="classic"] .mock__ring { width: 40cqi; height: 0; left: 6cqi; top: 44cqi; border-radius: 0; border-width: 0 0 .6cqi 0; }
 .card[data-layout="classic"] .mock__slogan { left: 6cqi; width: 52cqi; top: 19cqi; font-size: 4.6cqi; }
 .card[data-layout="classic"] .mock__title {
@@ -190,7 +191,7 @@
 .card[data-layout="classic"] .mock__cta { left: 6cqi; bottom: 6cqi; font-size: 3.4cqi; }
 
 /* ---------- Карточка · Б «Акцент» ---------- */
-.card[data-layout="accent"] .mock__art { width: 96cqi; left: 2cqi; top: 4cqi; rotate: -6deg; }
+.card[data-layout="accent"] .mock__art { width: 100cqi; left: 0; top: 16cqi; rotate: -6deg; }
 .card[data-layout="accent"] .mock__ring { width: 62cqi; height: 62cqi; left: 19cqi; top: 17cqi; }
 .card[data-layout="accent"] .mock__title {
   left: 3cqi; right: 3cqi; top: 48%;

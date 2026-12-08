@@ -16,7 +16,7 @@ export function createPoster() {
       <span class="logo-mark" aria-hidden="true"></span>
       <span class="mock__meta">Коллекция 2027 · SPB / MSK</span>
     </div>
-    <img class="mock__art" src="${SAKURA}" alt="" width="849" height="904">
+    <img class="mock__art" src="${SAKURA}" alt="" width="1390" height="843">
     <span class="mock__ring" aria-hidden="true"></span>
     <p class="mock__title" data-mock="name"></p>
     <p class="mock__slogan" data-mock="slogan"></p>
@@ -35,7 +35,7 @@ export function createCard() {
       <span class="logo-mark" aria-hidden="true"></span>
       <span class="mock__meta">@kitsu.clothes</span>
     </div>
-    <img class="mock__art" src="${SAKURA}" alt="" width="849" height="904">
+    <img class="mock__art" src="${SAKURA}" alt="" width="1390" height="843">
     <span class="mock__ring" aria-hidden="true"></span>
     <p class="mock__title" data-mock="name"></p>
     <p class="mock__slogan" data-mock="slogan"></p>

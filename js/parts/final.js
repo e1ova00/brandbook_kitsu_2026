@@ -55,7 +55,7 @@ export function mount(root, store) {
         </section>
 
         <footer class="book__footer">
-          <span>Kitsu Clothes · учебный брендбук · группа 3-МД-4</span>
+          <span>Kitsu Clothes · учебный брендбук · группа 4-МД-4</span>
           <span>Шрифты: Milligram (Zetafonts, CC BY-NC), Inter (SIL OFL)</span>
         </footer>
       </article>
